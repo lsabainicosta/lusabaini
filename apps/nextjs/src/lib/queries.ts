@@ -908,7 +908,7 @@ const linktreePageQuery = `
   "page": *[_type == "linktreePage" && _id == "linktreePage"][0]{
     "seoTitle": coalesce(seoTitle, "Socials and Direct Links"),
     "seoDescription": coalesce(seoDescription, "Explore Luiza Sabaini Costa's social channels, featured links, and direct contact shortcuts in one place."),
-    "introText": coalesce(introText, "A focused links page with my current social channels, featured work, and direct contact paths."),
+    "introText": coalesce(introText, ""),
     "name": coalesce(name, ""),
     "username": coalesce(username, ""),
     "bio": coalesce(bio, ""),

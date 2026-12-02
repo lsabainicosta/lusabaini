@@ -30,10 +30,11 @@ export default async function SocialsPage() {
         </p>
       )}
 
-      <p className="mt-3 max-w-xs text-center text-xs text-foreground/60 sm:text-sm">
-        {content?.introText ||
-          "A focused links page with my current social channels, featured work, and direct contact paths."}
-      </p>
+      {content?.introText && (
+        <p className="mt-3 max-w-xs text-center text-xs text-foreground/60 sm:text-sm">
+          {content.introText}
+        </p>
+      )}
 
       {/* Social icons */}
       <LinktreeSocials socials={content?.socials} className="mt-6" />
