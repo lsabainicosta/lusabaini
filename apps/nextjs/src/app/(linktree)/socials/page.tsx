@@ -2,7 +2,7 @@ import { getLinktreePageContent } from "@/lib/queries";
 import LinktreeAvatar from "@/components/linktree/LinktreeAvatar";
 import LinktreeLinks from "@/components/linktree/LinktreeLinks";
 import LinktreeSocials from "@/components/linktree/LinktreeSocials";
-import LinktreeOpenInSafari from "@/components/linktree/LinktreeOpenInSafari";
+import LinktreeAppLinkSheet from "@/components/linktree/LinktreeAppLinkSheet";
 import { buildCanonicalUrl } from "@/lib/seo";
 
 export default async function SocialsPage() {
@@ -12,8 +12,6 @@ export default async function SocialsPage() {
 
   return (
     <>
-      <LinktreeOpenInSafari />
-
       {/* Avatar */}
       <LinktreeAvatar image={content?.profileImage} name={content?.name} />
 
@@ -44,6 +42,8 @@ export default async function SocialsPage() {
 
       {/* Links */}
       <LinktreeLinks links={content?.links} className="mt-8 w-full" />
+
+      <LinktreeAppLinkSheet />
 
       {/* Subtle branding */}
       {siteHost && (

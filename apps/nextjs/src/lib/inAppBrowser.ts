@@ -21,16 +21,15 @@ export function useInstagramBrowser(): InstagramBrowser {
   );
 }
 
-// Android apps that should open from Instagram's in-app browser.
+// Links that have an app worth opening instead of Instagram's in-app browser.
 // ponytail: TikTok and YouTube only, add hosts here when more links need it.
-const androidPackages: Record<string, string> = {
-  "tiktok.com": "com.zhiliaoapp.musically",
-  "youtube.com": "com.google.android.youtube",
-  "youtu.be": "com.google.android.youtube",
+const apps: Record<string, { name: string; androidPackage: string }> = {
+  "tiktok.com": { name: "TikTok", androidPackage: "com.zhiliaoapp.musically" },
+  "youtube.com": { name: "YouTube", androidPackage: "com.google.android.youtube" },
+  "youtu.be": { name: "YouTube", androidPackage: "com.google.android.youtube" },
 };
 
-// Turns an https link into an Android intent link that opens the app, with the web URL as fallback.
-export function toAndroidAppLink(url: string): string | null {
+function parseAppUrl(url: string) {
   let parsed: URL;
   try {
     parsed = new URL(url);
@@ -38,13 +37,23 @@ export function toAndroidAppLink(url: string): string | null {
     return null;
   }
   if (parsed.protocol !== "https:") return null;
+  const app = apps[parsed.hostname.replace(/^(www|m|vm)\./, "")];
+  return app ? { parsed, app } : null;
+}
 
-  const host = parsed.hostname.replace(/^(www|m|vm)\./, "");
-  const pkg = androidPackages[host];
-  if (!pkg) return null;
+// App name for a link, if it points to one of the apps above.
+export function appNameFor(url: string): string | null {
+  return parseAppUrl(url)?.app.name ?? null;
+}
 
+// Turns an https link into an Android intent link that opens the app, with the web URL as fallback.
+export function toAndroidAppLink(url: string): string | null {
+  const match = parseAppUrl(url);
+  if (!match) return null;
+
+  const { parsed, app } = match;
   const path = `${parsed.host}${parsed.pathname}${parsed.search}`;
-  return `intent://${path}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  return `intent://${path}#Intent;scheme=https;package=${app.androidPackage};S.browser_fallback_url=${encodeURIComponent(url)};end`;
 }
 
 // Link props for an external URL, swapped to an app link when inside Instagram on Android.
