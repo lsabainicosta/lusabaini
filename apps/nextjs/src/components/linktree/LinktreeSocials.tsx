@@ -6,6 +6,7 @@ import { SiInstagram, SiTiktok, SiYoutube, SiFacebook, SiX } from "react-icons/s
 import { SiLinkedin } from "@/components/icons/SiLinkedin";
 import type { IconType } from "react-icons";
 import { fadeInUpVariants } from "@lusabaini/ui/components/motion/fade";
+import { externalLinkProps, useInstagramBrowser } from "@/lib/inAppBrowser";
 
 type SocialLink = {
   icon: string;
@@ -48,6 +49,7 @@ export default function LinktreeSocials({
   const resolvedSocials = (socials ?? [])
     .filter((social) => social.href && social.icon)
     .slice(0, 6);
+  const instagramBrowser = useInstagramBrowser();
 
   if (!resolvedSocials.length) return null;
 
@@ -68,9 +70,7 @@ export default function LinktreeSocials({
         return (
           <motion.a
             key={social._key ?? social.icon}
-            href={href}
-            target={isEmail ? undefined : "_blank"}
-            rel={isEmail ? undefined : "noopener noreferrer"}
+            {...(isEmail ? { href } : externalLinkProps(href, instagramBrowser))}
             aria-label={social.label || `Visit ${social.icon}`}
             variants={itemVariants}
             whileHover={{ scale: 1.15 }}

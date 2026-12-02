@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--dir", "apps/consultancy", "dev"],
       "port": 3001
+    },
+    {
+      "name": "nextjs",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "apps/nextjs", "dev"],
+      "port": 3000
     }
   ]
 }

@@ -20,6 +20,7 @@ import {
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 import { EASE_OUT, fadeInUpVariants } from "@lusabaini/ui/components/motion/fade";
+import { externalLinkProps, useInstagramBrowser } from "@/lib/inAppBrowser";
 
 type LinktreeLink = {
   label: string;
@@ -69,6 +70,7 @@ function isHttpUrl(url: string) {
 
 export default function LinktreeLinks({ links, className }: LinktreeLinksProps) {
   const resolvedLinks = (links ?? []).filter((link) => link.url && link.label);
+  const instagramBrowser = useInstagramBrowser();
 
   if (!resolvedLinks.length) return null;
 
@@ -117,9 +119,9 @@ export default function LinktreeLinks({ links, className }: LinktreeLinksProps) 
           return (
             <motion.a
               key={link._key ?? link.label}
-              href={link.url}
-              target={openInNewTab ? "_blank" : undefined}
-              rel={openInNewTab ? "noopener noreferrer" : undefined}
+              {...(openInNewTab
+                ? externalLinkProps(link.url, instagramBrowser)
+                : { href: link.url })}
               variants={itemVariants}
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
