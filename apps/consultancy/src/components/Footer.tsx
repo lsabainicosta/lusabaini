@@ -108,6 +108,15 @@ export default function Footer({
           <div className="mt-10 pt-6 border-t border-black/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs font-medium tracking-tight text-foreground/40">
             <p>
               © {currentYear} {brandLabel || "Luiza Sabaini Costa"}
+              {" · "}
+              <a
+                href="https://larsniet.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground/70 transition-colors"
+              >
+                Site por Lars
+              </a>
             </p>
             <p>Consultoria para morar na Holanda</p>
           </div>
